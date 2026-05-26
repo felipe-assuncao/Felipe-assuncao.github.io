@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe Assunção | Dev & Bioinformatics Researcher</title>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: rgba(22, 30, 49, 0.7);
+            --bg-card-hover: rgba(30, 41, 67, 0.9);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 160px 20px 80px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-badge {
+            align-self: flex-start;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--text-secondary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 760px;
+        }
+
+        /* GRID SECTIONS */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 1px;
+            flex-grow: 1;
+            background: var(--border-color);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 36px; }
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(8px);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* TIMELINE / EXPERIENCE BLOCK */
+        .research-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .research-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .research-meta {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .research-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .research-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* REPOSITÓRIOS RELEVANTES */
+        .repo-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .repo-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .repo-item:hover {
+            background: rgba(56, 189, 248, 0.05);
+            border-color: var(--accent);
+        }
+
+        /* CONTATO */
+        .contact-section {
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-section h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .contact-section p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .btn-stack {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .cta-btn.primary {
+            background: var(--accent);
+            color: var(--bg-main);
+        }
+
+        .cta-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .cta-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">felipe<span>.assunção</span></a>
+            <ul class="nav-links">
+                <li><a href="#investigation">Pesquisa</a></li>
+                <li><a href="#competences">Atuação</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-badge">Disponível para Projetos e Parcerias</div>
+            <h1>Olá, sou Felipe Assunção. <br><span>Construindo soluções em Computação de Alto Desempenho e IA.</span></h1>
+            <p>Tenho 19 anos, sou graduando em Tecnologia da Informação na UFRN (ingresso em 2025). Divido minha atuação prática como Desenvolvedor Web na PotiCode e pesquisador de Iniciação Científica focada em Bioinformática e Ciência de Dados.</p>
+        </section>
+
+        <section class="container" id="investigation">
+            <h2 class="section-title">Pesquisa e Bioinformática</h2>
+            <div class="research-grid">
+                
+                <div class="research-card">
+                    <div class="research-meta">Instituto do Cérebro (UFRN) — Big Data Genômico</div>
+                    <h3>Engenharia Genômica Computacional com PanViTa</h3>
+                    <p>Desenvolvimento e otimização de pipelines para análise em larga escala de isolados de <i>Enterococcus</i> de relevância hospitalar. Atuo diretamente na customização e adaptação cross-platform de pacotes de alinhamento de sequências locais (DIAMOND) para processamento paralelo de Big Data computacional, manipulando grandes coleções de estruturas genômicas complexas para minerar resistomas e perfis de virulência de patógenos.</p>
+                    <div class="card-footer">
+                        <span class="tag">Python</span>
+                        <span class="tag">Linux Terminal</span>
+                        <span class="tag">DIAMOND</span>
+                        <span class="tag">Genômica Comparativa</span>
+                    </div>
+                </div>
+
+                <div class="research-card">
+                    <div class="research-meta">Data Science Aplicada à Saúde</div>
+                    <h3>Machine Learning Preditivo em Leptospirose</h3>
+                    <p>Construção de modelos de Inteligência Artificial voltados à predição de títulos de anticorpos de alta fidelidade clínica através de assinaturas de DNA bacteriano. Implementação prática de rotinas avançadas de Data Science: filtragem estatística de atributos por variância, imputação inteligente de dados nulos e aplicação de algoritmos de <b>Support Vector Regression (SVR) com Kernel RBF</b>, projetando dados do <i>locus rfb</i> em múltiplas dimensões lineares e não-lineares.</p>
+                    <div class="card-footer">
+                        <span class="tag">Scikit-Learn</span>
+                        <span class="tag">Support Vector Machines</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Data Preprocessing</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="container" id="competences">
+            <h2 class="section-title">Pilares de Atuação</h2>
+            <div class="bento-grid">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Desenvolvimento Web</h3>
+                        <p>Atuação como Trainee na PotiCode, empresa júnior de TI da UFRN. Foco na criação de sistemas estruturados, arquitetura de componentes eficientes e layouts responsivos de alta fidelidade visual.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Estrutura de Software & Algoritmos</h3>
+                        <p>Base conceitual e de baixo nível consolidada através de projetos acadêmicos e laboratórios computacionais na universidade, compreendendo gerenciamento de memória e lógica de programação avançada.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">C++</span>
+                        <span class="tag">MIPS Assembly</span>
+                        <span class="tag">Estruturas de Dados</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Repositórios Destacados</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 15px;">Projetos em engenharia de dados, estruturas computacionais e sistemas:</p>
+            <div class="repo-list">
+                <a href="https://github.com/felipe-assuncao/estruturas-de-dados-cpp" target="_blank" class="repo-item">/estruturas-de-dados-cpp</a>
+                <a href="https://github.com/felipe-assuncao/myfmclearn" target="_blank" class="repo-item">/myfmclearn</a>
+                <a href="https://github.com/felipe-assuncao/mips-assembly-labs1" target="_blank" class="repo-item">/mips-assembly-labs1</a>
+                <a href="https://github.com/felipe-assuncao/repo.python" target="_blank" class="repo-item">/repo.python</a>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <h2>Gostou do trabalho?</h2>
+            <p>Estou sempre aberto a dialogar sobre desenvolvimento de software, pipelines de Big Data e aplicações científicas de Inteligência Artificial.</p>
+            <div class="btn-stack">
+                <a href="mailto:felipeassuncaofr@gmail.com" class="cta-btn primary">Enviar E-mail</a>
+                <a href="https://github.com/felipe-assuncao" target="_blank" class="cta-btn secondary">GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Felipe Assunção. Desenvolvido sob arquitetura semântica moderna.
+    </footer>
+
+</body>
+</html>
